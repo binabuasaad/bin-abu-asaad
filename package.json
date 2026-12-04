@@ -1,0 +1,19 @@
+{
+  "name": "bin-abu-asaad",
+  "version": "1.0.0",
+  "description": "Static menu site for Bin Abu Asaad coffee shop",
+  "private": true,
+  "scripts": {
+    "qr": "node tools/generate-qr.js",
+    "build:assets": "node tools/build-assets.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/tajawal": "^5.3.0",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  }
+}

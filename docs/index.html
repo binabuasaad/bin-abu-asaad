@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="منيو بن أبو أسعد — حبوب قهوة فاخرة ومشروبات ساخنة وباردة وقهوة V60." />
+  <meta property="og:title" content="بن أبو أسعد | المنيو" />
+  <meta property="og:description" content="منيو بن أبو أسعد — حبوب قهوة فاخرة ومشروبات ساخنة وباردة وقهوة V60." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+  <link rel="preload" href="assets/fonts/tajawal-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/logo.png" as="image" />
+  <title>بن أبو أسعد | المنيو</title>
+  <style>
+    @font-face {
+      font-family: "Tajawal";
+      src: url("assets/fonts/tajawal-arabic-400-normal.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Tajawal";
+      src: url("assets/fonts/tajawal-arabic-500-normal.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Tajawal";
+      src: url("assets/fonts/tajawal-arabic-700-normal.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Tajawal";
+      src: url("assets/fonts/tajawal-arabic-800-normal.woff2") format("woff2");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0b0b0b;
+      --text: #f3e9d2;
+      --text-muted: #cbb892;
+      --coffee: #3b2314;
+      --gold-1: #f6d36b;
+      --gold-2: #d4a017;
+      --gold-3: #a87400;
+      --gold: linear-gradient(135deg, var(--gold-1), var(--gold-2) 45%, var(--gold-3));
+      --max: 720px;
+      --touch: 48px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --skel: #1a1410;
+      --skel-shine: rgba(246, 211, 107, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      min-height: -webkit-fill-available;
+      font-family: "Tajawal", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 160, 23, 0.14), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(59, 35, 20, 0.45), transparent 50%),
+        var(--bg);
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--safe-top);
+      padding-right: var(--safe-right);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+    }
+
+    body.lb-open {
+      overflow: hidden;
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(100% - 1.25rem, var(--max));
+      margin-inline: auto;
+      padding-block: 1.5rem 2.25rem;
+    }
+
+    @media (min-width: 400px) {
+      .wrap {
+        width: min(100% - 1.5rem, var(--max));
+        padding-block: 1.75rem 2.5rem;
+      }
+    }
+
+    /* —— Skeleton —— */
+    @keyframes skel-shine {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    .skel {
+      background: linear-gradient(
+        110deg,
+        var(--skel) 30%,
+        var(--skel-shine) 45%,
+        var(--skel) 60%
+      );
+      background-size: 220% 100%;
+      animation: skel-shine 1.35s ease-in-out infinite;
+      border: 1px solid rgba(212, 160, 23, 0.18);
+    }
+
+    .media-slot {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-slot .skel-fill {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .media-slot.is-ready .skel-fill {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .media-slot img {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .media-slot.is-ready img {
+      opacity: 1;
+    }
+
+    /* Page skeleton overlay (slow first paint) */
+    .page-skel {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 160, 23, 0.1), transparent 55%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding:
+        calc(1.5rem + var(--safe-top))
+        calc(1.25rem + var(--safe-right))
+        calc(1.5rem + var(--safe-bottom))
+        calc(1.25rem + var(--safe-left));
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .page-skel.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .page-skel-inner {
+      width: min(100%, var(--max));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      padding-top: 0.5rem;
+    }
+
+    .page-skel .s-logo {
+      width: min(150px, 42vw);
+      height: min(150px, 42vw);
+      border-radius: 50%;
+    }
+
+    .page-skel .s-line {
+      height: 1.1rem;
+      border-radius: 8px;
+      width: 55%;
+      max-width: 220px;
+    }
+
+    .page-skel .s-line.short { width: 40%; max-width: 160px; height: 0.85rem; }
+    .page-skel .s-line.tiny { width: 35%; max-width: 140px; height: 0.75rem; }
+
+    .page-skel .s-ornament {
+      width: min(180px, 50%);
+      height: 2px;
+      margin: 0.6rem 0 0.4rem;
+      border: none;
+      border-radius: 2px;
+    }
+
+    .page-skel .s-title {
+      width: 28%;
+      max-width: 100px;
+      height: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.25rem;
+    }
+
+    .page-skel .s-menu {
+      width: 100%;
+      aspect-ratio: 1536 / 1024;
+      border-radius: 14px;
+    }
+
+    .page-skel .s-btn {
+      width: min(280px, 70%);
+      height: var(--touch);
+      border-radius: 12px;
+      margin-top: 0.35rem;
+    }
+
+    .page-skel .s-social {
+      width: 100%;
+      height: var(--touch);
+      border-radius: 12px;
+      margin-top: 0.35rem;
+    }
+
+    .page-skel-label {
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Entrance */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: rise 0.7s ease forwards;
+    }
+    .fade-in:nth-child(1) { animation-delay: 0.05s; }
+    .fade-in:nth-child(2) { animation-delay: 0.15s; }
+    .fade-in:nth-child(3) { animation-delay: 0.25s; }
+    .fade-in:nth-child(4) { animation-delay: 0.35s; }
+    .fade-in:nth-child(5) { animation-delay: 0.45s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-in {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .skel { animation: none; }
+      .media-slot img,
+      .media-slot .skel-fill,
+      .page-skel {
+        transition: none;
+      }
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding-block: 0.35rem 1.1rem;
+    }
+
+    .logo-ring {
+      width: min(150px, 42vw);
+      height: min(150px, 42vw);
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--gold);
+      box-shadow:
+        0 0 0 1px rgba(246, 211, 107, 0.25),
+        0 0 28px rgba(212, 160, 23, 0.35),
+        0 0 60px rgba(168, 116, 0, 0.15);
+    }
+
+    .logo-ring .media-slot {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    .logo-ring .skel-fill {
+      border-radius: 50%;
+      border: none;
+    }
+
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: clamp(1.65rem, 7.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: var(--gold);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .tagline {
+      margin: 0.35rem 0 0;
+      font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .mood {
+      margin: 0.55rem 0 0;
+      font-size: clamp(0.9rem, 3.6vw, 0.98rem);
+      font-weight: 400;
+      color: var(--text);
+      opacity: 0.9;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.25rem auto 1.5rem;
+      max-width: 280px;
+      width: 70%;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+    }
+
+    .ornament-diamond {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      background: var(--gold-2);
+      box-shadow: 0 0 10px rgba(212, 160, 23, 0.5);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      text-align: center;
+      font-size: clamp(1.2rem, 4.5vw, 1.35rem);
+      font-weight: 700;
+      background: var(--gold);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .menu-frame {
+      border: 1px solid rgba(212, 160, 23, 0.55);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(246, 211, 107, 0.12),
+        0 12px 40px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(59, 35, 20, 0.3);
+      background: var(--coffee);
+      cursor: zoom-in;
+      padding: 0;
+      width: 100%;
+      display: block;
+      color: inherit;
+      font: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      min-height: var(--touch);
+      touch-action: manipulation;
+    }
+
+    .menu-frame:focus-visible {
+      outline: 2px solid var(--gold-1);
+      outline-offset: 3px;
+    }
+
+    .menu-frame .media-slot {
+      width: 100%;
+      aspect-ratio: 1536 / 1024;
+      background: var(--coffee);
+    }
+
+    .menu-frame .skel-fill {
+      border: none;
+      border-radius: 0;
+    }
+
+    .menu-frame img {
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    .menu-hint {
+      margin: 0.75rem 0 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: var(--touch);
+      min-width: var(--touch);
+      padding: 0.75rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 160, 23, 0.65);
+      background:
+        linear-gradient(180deg, rgba(59, 35, 20, 0.55), rgba(11, 11, 11, 0.85));
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 0 18px rgba(212, 160, 23, 0.12);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .btn:hover {
+      border-color: var(--gold-1);
+      box-shadow: 0 0 22px rgba(212, 160, 23, 0.22);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--gold-1);
+      outline-offset: 3px;
+    }
+
+    .btn-zoom {
+      margin-top: 0.85rem;
+      max-width: min(280px, 100%);
+      margin-inline: auto;
+      display: flex;
+    }
+
+    .btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .social {
+      margin-top: 2.25rem;
+    }
+
+    .social-grid {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-bottom: max(0.5rem, var(--safe-bottom));
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #000;
+      display: none;
+      flex-direction: column;
+      touch-action: none;
+      overscroll-behavior: none;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lb-toolbar {
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding:
+        max(0.65rem, var(--safe-top))
+        max(0.75rem, var(--safe-right))
+        0.65rem
+        max(0.75rem, var(--safe-left));
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent);
+      pointer-events: none;
+    }
+
+    .lb-toolbar .btn {
+      pointer-events: auto;
+      width: auto;
+      min-width: var(--touch);
+      padding-inline: 0.9rem;
+      font-size: 0.92rem;
+      background: rgba(20, 14, 8, 0.85);
+    }
+
+    .lb-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      width: 100%;
+      height: 100%;
+    }
+
+    .lb-stage.is-dragging { cursor: grabbing; }
+
+    .lb-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      max-width: none;
+      transform-origin: 0 0;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .lb-skel {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .lb-skel.is-on { display: flex; }
+
+    .lb-skel .skel {
+      width: min(88vw, 520px);
+      aspect-ratio: 1536 / 1024;
+      border-radius: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .btn-zoom { max-width: 320px; }
+    }
+
+    @media (max-width: 359px) {
+      .btn { font-size: 0.95rem; padding-inline: 0.9rem; }
+      .menu-hint { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skeleton: يظهر فورًا حتى تجهز الصور -->
+  <div class="page-skel" id="pageSkel" role="status" aria-live="polite" aria-busy="true" aria-label="جاري تحميل الصفحة">
+    <div class="page-skel-inner">
+      <div class="skel s-logo" aria-hidden="true"></div>
+      <div class="skel s-line" aria-hidden="true"></div>
+      <div class="skel s-line short" aria-hidden="true"></div>
+      <div class="skel s-line tiny" aria-hidden="true"></div>
+      <div class="skel s-ornament" aria-hidden="true"></div>
+      <div class="skel s-title" aria-hidden="true"></div>
+      <div class="skel s-menu" aria-hidden="true"></div>
+      <div class="skel s-btn" aria-hidden="true"></div>
+      <div class="skel s-social" aria-hidden="true"></div>
+      <div class="skel s-social" aria-hidden="true"></div>
+      <p class="page-skel-label">جاري التحميل…</p>
+    </div>
+  </div>
+
+  <main class="wrap" id="mainContent">
+    <header class="header fade-in">
+      <div class="logo-ring">
+        <div class="media-slot" data-skel="logo">
+          <div class="skel skel-fill" aria-hidden="true"></div>
+          <img
+            id="logoImage"
+            src="assets/logo.png"
+            width="150"
+            height="150"
+            alt="شعار بن أبو أسعد — حبوب قهوة فاخرة"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+      <h1 class="brand">بن أبو أسعد</h1>
+      <p class="tagline">حبوب قهوة فاخرة</p>
+      <p class="mood">قهوة على مزاجك</p>
+    </header>
+
+    <div class="ornament fade-in" aria-hidden="true">
+      <span class="ornament-diamond"></span>
+    </div>
+
+    <section class="menu-section fade-in" aria-labelledby="menu-heading">
+      <h2 id="menu-heading" class="section-title">المنيو</h2>
+      <button
+        type="button"
+        class="menu-frame"
+        id="menuOpenBtn"
+        aria-label="تكبير صورة المنيو"
+      >
+        <div class="media-slot" data-skel="menu">
+          <div class="skel skel-fill" aria-hidden="true"></div>
+          <img
+            id="menuImage"
+            src="assets/menu.jpg"
+            width="1536"
+            height="1024"
+            alt="منيو بن أبو أسعد: المشروبات الساخنة والباردة وقهوة V60"
+            decoding="async"
+            loading="eager"
+          />
+        </div>
+      </button>
+      <p class="menu-hint">اضغط على الصورة للتكبير</p>
+      <button type="button" class="btn btn-zoom" id="menuZoomBtn" aria-label="تكبير المنيو">
+        تكبير المنيو
+      </button>
+    </section>
+
+    <section class="social fade-in" aria-labelledby="social-heading">
+      <h2 id="social-heading" class="section-title">تابعنا</h2>
+      <div class="social-grid">
+        <a
+          class="btn"
+          href="https://www.instagram.com/bin_abu_asaad"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="إنستغرام بن أبو أسعد @bin_abu_asaad"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/>
+          </svg>
+          @bin_abu_asaad
+        </a>
+        <a
+          class="btn"
+          href="https://www.facebook.com/share/1MYZKaguk2/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="صفحة فيسبوك بن أبو أسعد"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 8.2h2.3V5h-2.3C11.9 5 10 6.9 10 9.2V11H8v3.2h2V19h3.2v-4.8H16L16.6 11H13.2V9.2c0-.55.45-1 1-1z"/>
+          </svg>
+          فيسبوك
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer fade-in">
+      <p>© بن أبو أسعد</p>
+    </footer>
+  </main>
+
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="عارض تكبير المنيو"
+    hidden
+  >
+    <div class="lb-toolbar">
+      <button type="button" class="btn" id="lbReset" aria-label="إعادة ضبط التكبير">إعادة الضبط</button>
+      <button type="button" class="btn" id="lbClose" aria-label="إغلاق العارض">إغلاق</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <div class="lb-skel" id="lbSkel" aria-hidden="true">
+        <div class="skel"></div>
+      </div>
+      <img class="lb-img" id="lbImg" alt="منيو بن أبو أسعد مكبّر" draggable="false" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* —— Skeleton / image ready —— */
+      var pageSkel = document.getElementById("pageSkel");
+      var logoImg = document.getElementById("logoImage");
+      var menuImg = document.getElementById("menuImage");
+      var readyCount = 0;
+      var need = 2;
+      var pageDone = false;
+
+      function markSlotReady(img) {
+        var slot = img && img.closest(".media-slot");
+        if (slot) slot.classList.add("is-ready");
+      }
+
+      function finishPageSkel() {
+        if (pageDone) return;
+        pageDone = true;
+        if (!pageSkel) return;
+        pageSkel.classList.add("is-done");
+        pageSkel.setAttribute("aria-busy", "false");
+        pageSkel.setAttribute("aria-hidden", "true");
+        window.setTimeout(function () {
+          if (pageSkel && pageSkel.parentNode) pageSkel.parentNode.removeChild(pageSkel);
+        }, 450);
+      }
+
+      function onAssetReady(img) {
+        markSlotReady(img);
+        readyCount += 1;
+        if (readyCount >= need) finishPageSkel();
+      }
+
+      function watchImage(img) {
+        if (!img) {
+          onAssetReady(null);
+          return;
+        }
+        if (img.complete && img.naturalWidth > 0) {
+          onAssetReady(img);
+          return;
+        }
+        img.addEventListener("load", function () { onAssetReady(img); }, { once: true });
+        img.addEventListener("error", function () { onAssetReady(img); }, { once: true });
+      }
+
+      watchImage(logoImg);
+      watchImage(menuImg);
+
+      // Safety: never block the UI forever on very slow / broken networks
+      window.setTimeout(finishPageSkel, 8000);
+
+      /* —— Lightbox —— */
+      var lightbox = document.getElementById("lightbox");
+      var stage = document.getElementById("lbStage");
+      var img = document.getElementById("lbImg");
+      var lbSkel = document.getElementById("lbSkel");
+      var openBtns = [
+        document.getElementById("menuOpenBtn"),
+        document.getElementById("menuZoomBtn"),
+      ];
+      var closeBtn = document.getElementById("lbClose");
+      var resetBtn = document.getElementById("lbReset");
+
+      var MAX_SCALE = 5;
+      var MIN_SCALE = 1;
+
+      var scale = 1;
+      var tx = 0;
+      var ty = 0;
+      var naturalW = 0;
+      var naturalH = 0;
+      var baseFit = 1;
+      var pointers = new Map();
+      var pinchStartDist = 0;
+      var pinchStartScale = 1;
+      var panStartX = 0;
+      var panStartY = 0;
+      var panOriginX = 0;
+      var panOriginY = 0;
+      var lastTap = 0;
+      var open = false;
+
+      function clamp(v, a, b) {
+        return Math.max(a, Math.min(b, v));
+      }
+
+      function applyTransform() {
+        var displayScale = baseFit * scale;
+        img.style.transform =
+          "translate(" + tx + "px," + ty + "px) scale(" + displayScale + ")";
+      }
+
+      function stageSize() {
+        return { w: stage.clientWidth, h: stage.clientHeight };
+      }
+
+      function contentSize() {
+        return {
+          w: naturalW * baseFit * scale,
+          h: naturalH * baseFit * scale,
+        };
+      }
+
+      function clampPan() {
+        var sw = stageSize().w;
+        var sh = stageSize().h;
+        var cw = contentSize().w;
+        var ch = contentSize().h;
+        if (cw <= sw) {
+          tx = (sw - cw) / 2;
+        } else {
+          tx = clamp(tx, sw - cw, 0);
+        }
+        if (ch <= sh) {
+          ty = clamp(ty, 0, sh - ch);
+        } else {
+          ty = clamp(ty, sh - ch, 0);
+        }
+      }
+
+      function setInitialView() {
+        var size = stageSize();
+        var sw = size.w;
+        var sh = size.h;
+        if (!naturalW || !naturalH || !sw || !sh) return;
+
+        baseFit = Math.min(sw / naturalW, sh / naturalH);
+        var portrait = sw < sh;
+        var preferZoom = portrait ? 2 : 1.15;
+        scale = clamp(preferZoom, MIN_SCALE, MAX_SCALE);
+
+        var cw = naturalW * baseFit * scale;
+        var ch = naturalH * baseFit * scale;
+
+        tx = cw <= sw ? (sw - cw) / 2 : sw - cw;
+        ty = 0;
+        if (!portrait && ch < sh) ty = (sh - ch) / 2;
+
+        clampPan();
+        applyTransform();
+      }
+
+      function resetView() {
+        setInitialView();
+      }
+
+      function openLightbox() {
+        if (open) return;
+        open = true;
+        lightbox.hidden = false;
+        lightbox.classList.add("is-open");
+        document.body.classList.add("lb-open");
+
+        var src = menuImg.currentSrc || menuImg.src;
+        if (lbSkel) lbSkel.classList.add("is-on");
+
+        var ready = function () {
+          naturalW = img.naturalWidth;
+          naturalH = img.naturalHeight;
+          img.style.width = naturalW + "px";
+          img.style.height = naturalH + "px";
+          if (lbSkel) lbSkel.classList.remove("is-on");
+          setInitialView();
+        };
+
+        if (img.src === src && img.complete && img.naturalWidth) {
+          ready();
+        } else {
+          img.onload = ready;
+          img.onerror = function () {
+            if (lbSkel) lbSkel.classList.remove("is-on");
+          };
+          img.src = src;
+        }
+
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        if (!open) return;
+        open = false;
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        document.body.classList.remove("lb-open");
+        if (lbSkel) lbSkel.classList.remove("is-on");
+        pointers.clear();
+      }
+
+      openBtns.forEach(function (btn) {
+        btn.addEventListener("click", openLightbox);
+      });
+      closeBtn.addEventListener("click", closeLightbox);
+      resetBtn.addEventListener("click", resetView);
+
+      document.addEventListener("keydown", function (e) {
+        if (!open) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeLightbox();
+        }
+      });
+
+      function distance(a, b) {
+        var dx = a.x - b.x;
+        var dy = a.y - b.y;
+        return Math.hypot(dx, dy);
+      }
+
+      function midpoint(a, b) {
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      }
+
+      function zoomAt(clientX, clientY, nextScale) {
+        var rect = stage.getBoundingClientRect();
+        var px = clientX - rect.left;
+        var py = clientY - rect.top;
+        var prev = baseFit * scale;
+        var next = baseFit * nextScale;
+        var imgX = (px - tx) / prev;
+        var imgY = (py - ty) / prev;
+        scale = clamp(nextScale, MIN_SCALE, MAX_SCALE);
+        next = baseFit * scale;
+        tx = px - imgX * next;
+        ty = py - imgY * next;
+        clampPan();
+        applyTransform();
+      }
+
+      stage.addEventListener(
+        "pointerdown",
+        function (e) {
+          if (!open) return;
+          stage.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (pointers.size === 1) {
+            var now = Date.now();
+            if (now - lastTap < 300) {
+              var target = scale < 2.2 ? Math.min(3, MAX_SCALE) : 1;
+              if (target === 1) setInitialView();
+              else zoomAt(e.clientX, e.clientY, target);
+              lastTap = 0;
+            } else {
+              lastTap = now;
+            }
+            panStartX = e.clientX;
+            panStartY = e.clientY;
+            panOriginX = tx;
+            panOriginY = ty;
+            stage.classList.add("is-dragging");
+          } else if (pointers.size === 2) {
+            var pts = Array.from(pointers.values());
+            pinchStartDist = distance(pts[0], pts[1]);
+            pinchStartScale = scale;
+          }
+        },
+        { passive: false }
+      );
+
+      stage.addEventListener(
+        "pointermove",
+        function (e) {
+          if (!open || !pointers.has(e.pointerId)) return;
+          e.preventDefault();
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (pointers.size === 2) {
+            var pts = Array.from(pointers.values());
+            var dist = distance(pts[0], pts[1]);
+            if (pinchStartDist > 0) {
+              var mid = midpoint(pts[0], pts[1]);
+              var nextScale = pinchStartScale * (dist / pinchStartDist);
+              zoomAt(mid.x, mid.y, nextScale);
+            }
+          } else if (pointers.size === 1) {
+            tx = panOriginX + (e.clientX - panStartX);
+            ty = panOriginY + (e.clientY - panStartY);
+            clampPan();
+            applyTransform();
+          }
+        },
+        { passive: false }
+      );
+
+      function endPointer(e) {
+        if (pointers.has(e.pointerId)) {
+          pointers.delete(e.pointerId);
+        }
+        if (pointers.size < 2) {
+          pinchStartDist = 0;
+        }
+        if (pointers.size === 1) {
+          var only = Array.from(pointers.values())[0];
+          panStartX = only.x;
+          panStartY = only.y;
+          panOriginX = tx;
+          panOriginY = ty;
+        }
+        if (pointers.size === 0) {
+          stage.classList.remove("is-dragging");
+        }
+      }
+
+      stage.addEventListener("pointerup", endPointer);
+      stage.addEventListener("pointercancel", endPointer);
+
+      stage.addEventListener(
+        "wheel",
+        function (e) {
+          if (!open) return;
+          e.preventDefault();
+          var factor = e.deltaY < 0 ? 1.1 : 0.9;
+          zoomAt(e.clientX, e.clientY, scale * factor);
+        },
+        { passive: false }
+      );
+
+      window.addEventListener("resize", function () {
+        if (open) {
+          clampPan();
+          applyTransform();
+        }
+      });
+
+      // Avoid iOS rubber-band scroll while lightbox is open
+      document.addEventListener(
+        "touchmove",
+        function (e) {
+          if (open) e.preventDefault();
+        },
+        { passive: false }
+      );
+    })();
+  </script>
+</body>
+</html>

@@ -9,9 +9,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="منيو بن أبو أسعد — حبوب قهوة فاخرة ومشروبات ساخنة وباردة وقهوة V60." />
-  <meta property="og:title" content="بن أبو أسعد | المنيو" />
-  <meta property="og:description" content="منيو بن أبو أسعد — حبوب قهوة فاخرة ومشروبات ساخنة وباردة وقهوة V60." />
+  <meta name="description" content="Menu بن أبو أسعد — حبوب قهوة فاخرة ومشروبات ساخنة وباردة وقهوة V60." />
+  <meta property="og:title" content="بن أبو أسعد | Menu" />
+  <meta property="og:description" content="Menu بن أبو أسعد — حبوب قهوة فاخرة ومشروبات ساخنة وباردة وقهوة V60." />
   <meta property="og:image" content="assets/logo.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
   <link rel="preload" href="assets/fonts/tajawal-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/logo.png" as="image" />
-  <title>بن أبو أسعد | المنيو</title>
+  <title>بن أبو أسعد | Menu</title>
   <style>
     @font-face {
       font-family: "Tajawal";
@@ -496,6 +496,38 @@
       flex-shrink: 0;
     }
 
+    .shamcash {
+      margin-top: 2.25rem;
+      text-align: center;
+    }
+
+    .shamcash-frame {
+      margin: 0 auto;
+      width: min(100%, 320px);
+      border: 1px solid rgba(212, 160, 23, 0.55);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      box-shadow:
+        0 0 0 1px rgba(246, 211, 107, 0.12),
+        0 12px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .shamcash-frame .media-slot {
+      width: 100%;
+      aspect-ratio: 1220 / 1617;
+      background: #000;
+    }
+
+    .shamcash-frame .skel-fill {
+      border: none;
+    }
+
+    .shamcash-frame img {
+      width: 100%;
+      height: auto;
+    }
+
     .social {
       margin-top: 2.25rem;
     }
@@ -655,12 +687,12 @@
     </div>
 
     <section class="menu-section fade-in" aria-labelledby="menu-heading">
-      <h2 id="menu-heading" class="section-title">المنيو</h2>
+      <h2 id="menu-heading" class="section-title">Menu</h2>
       <button
         type="button"
         class="menu-frame"
         id="menuOpenBtn"
-        aria-label="تكبير صورة المنيو"
+        aria-label="تكبير صورة الـ Menu"
       >
         <div class="media-slot" data-skel="menu">
           <div class="skel skel-fill" aria-hidden="true"></div>
@@ -669,16 +701,34 @@
             src="assets/menu.jpg"
             width="1536"
             height="1024"
-            alt="منيو بن أبو أسعد: المشروبات الساخنة والباردة وقهوة V60"
+            alt="Menu بن أبو أسعد: المشروبات الساخنة والباردة وقهوة V60"
             decoding="async"
             loading="eager"
           />
         </div>
       </button>
       <p class="menu-hint">اضغط على الصورة للتكبير</p>
-      <button type="button" class="btn btn-zoom" id="menuZoomBtn" aria-label="تكبير المنيو">
-        تكبير المنيو
+      <button type="button" class="btn btn-zoom" id="menuZoomBtn" aria-label="تكبير الـ Menu">
+        تكبير Menu
       </button>
+    </section>
+
+    <section class="shamcash fade-in" aria-labelledby="shamcash-heading">
+      <h2 id="shamcash-heading" class="section-title">حساب شام كاش</h2>
+      <div class="shamcash-frame">
+        <div class="media-slot" data-skel="shamcash">
+          <div class="skel skel-fill" aria-hidden="true"></div>
+          <img
+            id="shamcashImage"
+            src="assets/shamcash.png"
+            width="900"
+            height="1193"
+            alt="رمز QR لحساب شام كاش — بن أبو أسعد"
+            decoding="async"
+            loading="lazy"
+          />
+        </div>
+      </div>
     </section>
 
     <section class="social fade-in" aria-labelledby="social-heading">
@@ -723,7 +773,7 @@
     id="lightbox"
     role="dialog"
     aria-modal="true"
-    aria-label="عارض تكبير المنيو"
+    aria-label="عارض تكبير Menu"
     hidden
   >
     <div class="lb-toolbar">
@@ -734,7 +784,7 @@
       <div class="lb-skel" id="lbSkel" aria-hidden="true">
         <div class="skel"></div>
       </div>
-      <img class="lb-img" id="lbImg" alt="منيو بن أبو أسعد مكبّر" draggable="false" />
+      <img class="lb-img" id="lbImg" alt="Menu بن أبو أسعد مكبّر" draggable="false" />
     </div>
   </div>
 
@@ -786,6 +836,17 @@
 
       watchImage(logoImg);
       watchImage(menuImg);
+
+      // Extra images (e.g. Sham Cash): local skeleton only, do not block page skel
+      document.querySelectorAll(".media-slot img").forEach(function (el) {
+        if (el === logoImg || el === menuImg) return;
+        if (el.complete && el.naturalWidth > 0) {
+          markSlotReady(el);
+          return;
+        }
+        el.addEventListener("load", function () { markSlotReady(el); }, { once: true });
+        el.addEventListener("error", function () { markSlotReady(el); }, { once: true });
+      });
 
       // Safety: never block the UI forever on very slow / broken networks
       window.setTimeout(finishPageSkel, 8000);

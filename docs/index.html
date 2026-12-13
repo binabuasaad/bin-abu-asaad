@@ -9,9 +9,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Menu بن أبو أسعد — حبوب قهوة فاخرة ومشروبات ساخنة وباردة وقهوة V60." />
+  <meta name="description" content="Menu بن أبو أسعد — حبوب قهوة فاخرة، تجهيز كافيهات، ومنتجات متوفرة في المحل." />
   <meta property="og:title" content="بن أبو أسعد | Menu" />
-  <meta property="og:description" content="Menu بن أبو أسعد — حبوب قهوة فاخرة ومشروبات ساخنة وباردة وقهوة V60." />
+  <meta property="og:description" content="Menu بن أبو أسعد — حبوب قهوة فاخرة، تجهيز كافيهات، ومنتجات متوفرة في المحل." />
   <meta property="og:image" content="assets/logo.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -237,6 +237,16 @@
       border-radius: 14px;
     }
 
+    .page-skel .s-menu.square {
+      aspect-ratio: 1 / 1;
+    }
+
+    .page-skel .s-menu-stack {
+      width: 100%;
+      display: grid;
+      gap: 0.65rem;
+    }
+
     .page-skel .s-btn {
       width: min(280px, 70%);
       height: var(--touch);
@@ -392,6 +402,11 @@
       color: transparent;
     }
 
+    .menu-gallery {
+      display: grid;
+      gap: 1.85rem;
+    }
+
     .menu-frame {
       border: 1px solid rgba(212, 160, 23, 0.55);
       border-radius: 14px;
@@ -420,8 +435,12 @@
 
     .menu-frame .media-slot {
       width: 100%;
-      aspect-ratio: 1536 / 1024;
+      aspect-ratio: 1 / 1;
       background: var(--coffee);
+    }
+
+    .menu-frame--wide .media-slot {
+      aspect-ratio: 1536 / 1024;
     }
 
     .menu-frame .skel-fill {
@@ -431,7 +450,8 @@
 
     .menu-frame img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       vertical-align: middle;
     }
 
@@ -483,49 +503,30 @@
       outline-offset: 3px;
     }
 
-    .btn-zoom {
-      margin-top: 0.85rem;
-      max-width: min(280px, 100%);
-      margin-inline: auto;
-      display: flex;
-    }
-
     .btn svg {
       width: 22px;
       height: 22px;
       flex-shrink: 0;
     }
 
-    .shamcash {
+    .btn-whatsapp {
+      border-color: rgba(37, 211, 102, 0.75);
+      background:
+        linear-gradient(180deg, rgba(18, 70, 40, 0.55), rgba(11, 11, 11, 0.9));
+      box-shadow: 0 0 18px rgba(37, 211, 102, 0.16);
+    }
+
+    .btn-whatsapp:hover {
+      border-color: #25d366;
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-whatsapp svg {
+      color: #25d366;
+    }
+
+    .contact {
       margin-top: 2.25rem;
-      text-align: center;
-    }
-
-    .shamcash-frame {
-      margin: 0 auto;
-      width: min(100%, 320px);
-      border: 1px solid rgba(212, 160, 23, 0.55);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #000;
-      box-shadow:
-        0 0 0 1px rgba(246, 211, 107, 0.12),
-        0 12px 36px rgba(0, 0, 0, 0.4);
-    }
-
-    .shamcash-frame .media-slot {
-      width: 100%;
-      aspect-ratio: 1220 / 1617;
-      background: #000;
-    }
-
-    .shamcash-frame .skel-fill {
-      border: none;
-    }
-
-    .shamcash-frame img {
-      width: 100%;
-      height: auto;
     }
 
     .social {
@@ -543,6 +544,32 @@
       font-size: 0.85rem;
       color: var(--text-muted);
       padding-bottom: max(0.5rem, var(--safe-bottom));
+    }
+
+    .footer-credit {
+      margin-top: 1.35rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(212, 160, 23, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-credit img {
+      width: min(74px, 23vw);
+      height: auto;
+      border-radius: 6px;
+      background: #fff;
+      padding: 0.25rem 0.35rem;
+    }
+
+    .footer-credit p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 22rem;
     }
 
     /* Lightbox */
@@ -629,12 +656,8 @@
 
     .lb-skel .skel {
       width: min(88vw, 520px);
-      aspect-ratio: 1536 / 1024;
+      aspect-ratio: 1 / 1;
       border-radius: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .btn-zoom { max-width: 320px; }
     }
 
     @media (max-width: 359px) {
@@ -653,8 +676,11 @@
       <div class="skel s-line tiny" aria-hidden="true"></div>
       <div class="skel s-ornament" aria-hidden="true"></div>
       <div class="skel s-title" aria-hidden="true"></div>
-      <div class="skel s-menu" aria-hidden="true"></div>
-      <div class="skel s-btn" aria-hidden="true"></div>
+      <div class="s-menu-stack" aria-hidden="true">
+        <div class="skel s-menu"></div>
+        <div class="skel s-menu square"></div>
+      </div>
+      <div class="skel s-social" aria-hidden="true"></div>
       <div class="skel s-social" aria-hidden="true"></div>
       <div class="skel s-social" aria-hidden="true"></div>
       <p class="page-skel-label">جاري التحميل…</p>
@@ -688,47 +714,94 @@
 
     <section class="menu-section fade-in" aria-labelledby="menu-heading">
       <h2 id="menu-heading" class="section-title">Menu</h2>
-      <button
-        type="button"
-        class="menu-frame"
-        id="menuOpenBtn"
-        aria-label="تكبير صورة الـ Menu"
-      >
-        <div class="media-slot" data-skel="menu">
-          <div class="skel skel-fill" aria-hidden="true"></div>
-          <img
-            id="menuImage"
-            src="assets/menu.jpg"
-            width="1536"
-            height="1024"
-            alt="Menu بن أبو أسعد: المشروبات الساخنة والباردة وقهوة V60"
-            decoding="async"
-            loading="eager"
-          />
-        </div>
-      </button>
-      <p class="menu-hint">اضغط على الصورة للتكبير</p>
-      <button type="button" class="btn btn-zoom" id="menuZoomBtn" aria-label="تكبير الـ Menu">
-        تكبير Menu
-      </button>
-    </section>
-
-    <section class="shamcash fade-in" aria-labelledby="shamcash-heading">
-      <h2 id="shamcash-heading" class="section-title">حساب شام كاش</h2>
-      <div class="shamcash-frame">
-        <div class="media-slot" data-skel="shamcash">
-          <div class="skel skel-fill" aria-hidden="true"></div>
-          <img
-            id="shamcashImage"
-            src="assets/shamcash.png"
-            width="900"
-            height="1193"
-            alt="رمز QR لحساب شام كاش — بن أبو أسعد"
-            decoding="async"
-            loading="lazy"
-          />
-        </div>
+      <div class="menu-gallery" id="menuGallery">
+        <button type="button" class="menu-frame menu-frame--wide" data-menu-index="0" aria-label="تكبير صورة المنيو الرئيسية">
+          <div class="media-slot" data-skel="menu-0">
+            <div class="skel skel-fill" aria-hidden="true"></div>
+            <img
+              class="menu-image"
+              src="assets/menu-0.jpg"
+              width="1536"
+              height="1024"
+              alt="منيو بن أبو أسعد — المشروبات الساخنة والباردة وقهوة V60"
+              decoding="async"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </button>
+        <button type="button" class="menu-frame" data-menu-index="1" aria-label="تكبير صورة المنيو 1">
+          <div class="media-slot" data-skel="menu-1">
+            <div class="skel skel-fill" aria-hidden="true"></div>
+            <img
+              class="menu-image"
+              src="assets/menu-1.jpg"
+              width="1254"
+              height="1254"
+              alt="منيو بن أبو أسعد 1 — تحميصات القهوة مع الهيل"
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+        </button>
+        <button type="button" class="menu-frame" data-menu-index="2" aria-label="تكبير صورة المنيو 2">
+          <div class="media-slot" data-skel="menu-2">
+            <div class="skel skel-fill" aria-hidden="true"></div>
+            <img
+              class="menu-image"
+              src="assets/menu-2.jpg"
+              width="1254"
+              height="1254"
+              alt="منيو بن أبو أسعد 2 — تجهيز كافيهات وتدريب الباريستا"
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+        </button>
+        <button type="button" class="menu-frame" data-menu-index="3" aria-label="تكبير صورة المنيو 3">
+          <div class="media-slot" data-skel="menu-3">
+            <div class="skel skel-fill" aria-hidden="true"></div>
+            <img
+              class="menu-image"
+              src="assets/menu-3.jpg"
+              width="1254"
+              height="1254"
+              alt="منيو بن أبو أسعد 3 — سحالبينو وشاي كرك"
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+        </button>
+        <button type="button" class="menu-frame" data-menu-index="4" aria-label="تكبير صورة المنيو 4">
+          <div class="media-slot" data-skel="menu-4">
+            <div class="skel skel-fill" aria-hidden="true"></div>
+            <img
+              class="menu-image"
+              src="assets/menu-4.jpg"
+              width="1254"
+              height="1254"
+              alt="منيو بن أبو أسعد 4 — سيروبات وصوصات FO"
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+        </button>
+        <button type="button" class="menu-frame" data-menu-index="5" aria-label="تكبير صورة المنيو 5">
+          <div class="media-slot" data-skel="menu-5">
+            <div class="skel skel-fill" aria-hidden="true"></div>
+            <img
+              class="menu-image"
+              src="assets/menu-5.jpg"
+              width="1254"
+              height="1254"
+              alt="منيو بن أبو أسعد 5 — قهوة عربية مرة الأكارم"
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+        </button>
       </div>
+      <p class="menu-hint">اضغط على أي صورة للتكبير</p>
     </section>
 
     <section class="social fade-in" aria-labelledby="social-heading">
@@ -763,8 +836,37 @@
       </div>
     </section>
 
+    <section class="contact fade-in" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="section-title">للتواصل</h2>
+      <div class="social-grid">
+        <a
+          class="btn btn-whatsapp"
+          href="https://wa.me/963996809667"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="تواصل عبر واتساب 0996809667"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zm-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.88 2.4 1 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.11-.25-.17-.5-.29z"/>
+          </svg>
+          واتساب 0996809667
+        </a>
+      </div>
+    </section>
+
     <footer class="footer fade-in">
       <p>© بن أبو أسعد</p>
+      <div class="footer-credit">
+        <img
+          src="assets/mahd-logo.png"
+          width="280"
+          height="217"
+          alt="شعار مهد التقنيات"
+          decoding="async"
+          loading="lazy"
+        />
+        <p>تصميم و تنفيذ مهد التقنيات، ديرعطية، ريف دمشق</p>
+      </div>
     </footer>
   </main>
 
@@ -793,7 +895,10 @@
       /* —— Skeleton / image ready —— */
       var pageSkel = document.getElementById("pageSkel");
       var logoImg = document.getElementById("logoImage");
-      var menuImg = document.getElementById("menuImage");
+      var menuImages = Array.prototype.slice.call(
+        document.querySelectorAll(".menu-image")
+      );
+      var firstMenuImg = menuImages[0] || null;
       var readyCount = 0;
       var need = 2;
       var pageDone = false;
@@ -835,11 +940,11 @@
       }
 
       watchImage(logoImg);
-      watchImage(menuImg);
+      watchImage(firstMenuImg);
 
-      // Extra images (e.g. Sham Cash): local skeleton only, do not block page skel
+      // Other menu images: local skeleton only, do not block page skel
       document.querySelectorAll(".media-slot img").forEach(function (el) {
-        if (el === logoImg || el === menuImg) return;
+        if (el === logoImg || el === firstMenuImg) return;
         if (el.complete && el.naturalWidth > 0) {
           markSlotReady(el);
           return;
@@ -856,10 +961,9 @@
       var stage = document.getElementById("lbStage");
       var img = document.getElementById("lbImg");
       var lbSkel = document.getElementById("lbSkel");
-      var openBtns = [
-        document.getElementById("menuOpenBtn"),
-        document.getElementById("menuZoomBtn"),
-      ];
+      var openBtns = Array.prototype.slice.call(
+        document.querySelectorAll(".menu-frame[data-menu-index]")
+      );
       var closeBtn = document.getElementById("lbClose");
       var resetBtn = document.getElementById("lbReset");
 
@@ -881,6 +985,7 @@
       var panOriginY = 0;
       var lastTap = 0;
       var open = false;
+      var activeMenuImg = firstMenuImg;
 
       function clamp(v, a, b) {
         return Math.max(a, Math.min(b, v));
@@ -928,7 +1033,7 @@
 
         baseFit = Math.min(sw / naturalW, sh / naturalH);
         var portrait = sw < sh;
-        var preferZoom = portrait ? 2 : 1.15;
+        var preferZoom = portrait ? 1.35 : 1.1;
         scale = clamp(preferZoom, MIN_SCALE, MAX_SCALE);
 
         var cw = naturalW * baseFit * scale;
@@ -946,14 +1051,16 @@
         setInitialView();
       }
 
-      function openLightbox() {
-        if (open) return;
+      function openLightbox(sourceImg) {
+        if (!sourceImg) return;
+        activeMenuImg = sourceImg;
         open = true;
         lightbox.hidden = false;
         lightbox.classList.add("is-open");
         document.body.classList.add("lb-open");
 
-        var src = menuImg.currentSrc || menuImg.src;
+        var src = sourceImg.currentSrc || sourceImg.src;
+        img.alt = (sourceImg.alt || "منيو بن أبو أسعد") + " مكبّر";
         if (lbSkel) lbSkel.classList.add("is-on");
 
         var ready = function () {
@@ -989,7 +1096,10 @@
       }
 
       openBtns.forEach(function (btn) {
-        btn.addEventListener("click", openLightbox);
+        btn.addEventListener("click", function () {
+          var thumb = btn.querySelector(".menu-image");
+          openLightbox(thumb);
+        });
       });
       closeBtn.addEventListener("click", closeLightbox);
       resetBtn.addEventListener("click", resetView);

@@ -19,7 +19,17 @@ const FONTS_SRC = path.join(
 );
 
 const LOGO_SRC = path.join(SOURCE, "logo-original.png");
-const MENU_SRC = path.join(SOURCE, "menu-original.png");
+const MENU_FILES = [
+  {
+    src: path.join(SOURCE, "menu-original.png"),
+    out: path.join(ASSETS, "menu-0.jpg"),
+  },
+  ...[1, 2, 3, 4, 5].map((n) => ({
+    src: path.join(ROOT, `${n}.png`),
+    out: path.join(ASSETS, `menu-${n}.jpg`),
+  })),
+];
+const MAHD_SRC = path.join(ROOT, "مهد فاتح.png");
 
 async function ensureDirs() {
   fs.mkdirSync(FONTS_OUT, { recursive: true });
@@ -35,7 +45,6 @@ async function processLogo() {
 
   await sharp(logo512).toFile(path.join(ASSETS, "logo.png"));
 
-  // Icons from logo
   const sizes = [
     { name: "favicon.png", size: 32 },
     { name: "apple-touch-icon.png", size: 180 },
@@ -53,31 +62,61 @@ async function processLogo() {
   console.log("✅ Logo + icons ready");
 }
 
-async function processMenu() {
-  const meta = await sharp(MENU_SRC).metadata();
-  let quality = 85;
+async function compressJpeg(srcPath, maxBytes = 450 * 1024) {
+  let quality = 82;
   let buf;
   let attempts = 0;
 
   while (attempts < 8) {
-    buf = await sharp(MENU_SRC)
-      .jpeg({ quality, mozjpeg: true })
-      .toBuffer();
-
-    if (buf.length <= 500 * 1024 || quality <= 60) break;
+    buf = await sharp(srcPath).jpeg({ quality, mozjpeg: true }).toBuffer();
+    if (buf.length <= maxBytes || quality <= 60) break;
     quality -= 5;
     attempts += 1;
   }
 
-  await fs.promises.writeFile(path.join(ASSETS, "menu.jpg"), buf);
-  const outMeta = await sharp(buf).metadata();
+  return { buf, quality };
+}
 
-  console.log(
-    `✅ Menu: ${meta.width}×${meta.height} → ${outMeta.width}×${outMeta.height}, ` +
-      `${(buf.length / 1024).toFixed(1)} KB (q=${quality})`
-  );
+async function processMenus() {
+  const results = [];
 
-  return { width: outMeta.width, height: outMeta.height, bytes: buf.length };
+  for (const file of MENU_FILES) {
+    if (!fs.existsSync(file.src)) {
+      throw new Error(`Menu image missing: ${file.src}`);
+    }
+
+    const meta = await sharp(file.src).metadata();
+    const { buf, quality } = await compressJpeg(file.src);
+    await fs.promises.writeFile(file.out, buf);
+    const outMeta = await sharp(buf).metadata();
+
+    console.log(
+      `✅ ${path.basename(file.out)}: ${meta.width}×${meta.height} → ` +
+        `${outMeta.width}×${outMeta.height}, ${(buf.length / 1024).toFixed(1)} KB (q=${quality})`
+    );
+
+    results.push({
+      file: path.basename(file.out),
+      width: outMeta.width,
+      height: outMeta.height,
+      bytes: buf.length,
+    });
+  }
+
+  return results;
+}
+
+async function processMahdLogo() {
+  if (!fs.existsSync(MAHD_SRC)) {
+    throw new Error(`Mahd logo missing: ${MAHD_SRC}`);
+  }
+
+  await sharp(MAHD_SRC)
+    .resize({ width: 280, withoutEnlargement: true })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(ASSETS, "mahd-logo.png"));
+
+  console.log("✅ Mahd logo ready");
 }
 
 function copyFonts() {
@@ -95,15 +134,26 @@ function copyFonts() {
 }
 
 async function main() {
-  if (!fs.existsSync(LOGO_SRC) || !fs.existsSync(MENU_SRC)) {
-    console.error("❌ ملفات المصدر غير موجودة في source/");
+  if (!fs.existsSync(LOGO_SRC)) {
+    console.error("❌ ملف اللوغو غير موجود في source/logo-original.png");
     process.exit(1);
   }
 
   await ensureDirs();
   copyFonts();
   await processLogo();
-  const menuDims = await processMenu();
+  const menuDims = await processMenus();
+  await processMahdLogo();
+
+  // Remove legacy single-menu / shamcash assets if present
+  for (const legacy of ["menu.jpg", "shamcash.png"]) {
+    const p = path.join(ASSETS, legacy);
+    if (fs.existsSync(p)) {
+      fs.unlinkSync(p);
+      console.log(`🧹 Removed legacy asset: ${legacy}`);
+    }
+  }
+
   console.log("✅ Assets build complete", menuDims);
 }
 

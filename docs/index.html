@@ -546,30 +546,96 @@
       padding-bottom: max(0.5rem, var(--safe-bottom));
     }
 
+    .footer-copy {
+      margin: 0 0 1.35rem;
+    }
+
     .footer-credit {
-      margin-top: 1.35rem;
-      padding-top: 1.25rem;
+      margin: 0;
+      padding: 1.35rem 1rem 1.2rem;
       border-top: 1px solid rgba(212, 160, 23, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.7rem;
+      background:
+        linear-gradient(180deg, rgba(12, 28, 48, 0.55), rgba(11, 11, 11, 0.2));
+      border-radius: 0 0 14px 14px;
+    }
+
+    .footer-credit-label {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(203, 184, 146, 0.75);
     }
 
     .footer-credit img {
       width: min(74px, 23vw);
       height: auto;
-      border-radius: 6px;
+      border-radius: 8px;
       background: #fff;
-      padding: 0.25rem 0.35rem;
+      padding: 0.3rem 0.4rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
 
-    .footer-credit p {
+    .footer-credit-brand {
       margin: 0;
-      font-size: 0.82rem;
-      line-height: 1.7;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #e8f7fb;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-credit-address {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 400;
+      line-height: 1.75;
       color: var(--text-muted);
-      max-width: 22rem;
+      max-width: 18rem;
+    }
+
+    .footer-credit-phone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.15rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 188, 212, 0.35);
+      background: rgba(0, 40, 55, 0.45);
+      color: #9de8f2;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      min-height: var(--touch);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .footer-credit-phone:hover {
+      border-color: rgba(0, 188, 212, 0.7);
+      background: rgba(0, 55, 72, 0.65);
+      color: #c9f5fb;
+    }
+
+    .footer-credit-phone:focus-visible {
+      outline: 2px solid #00bcd4;
+      outline-offset: 3px;
+    }
+
+    .footer-credit-phone svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.9;
     }
 
     /* Lightbox */
@@ -855,8 +921,9 @@
     </section>
 
     <footer class="footer fade-in">
-      <p>© بن أبو أسعد</p>
+      <p class="footer-copy">© بن أبو أسعد</p>
       <div class="footer-credit">
+        <p class="footer-credit-label">تصميم وتنفيذ</p>
         <img
           src="assets/mahd-logo.png"
           width="280"
@@ -865,7 +932,23 @@
           decoding="async"
           loading="lazy"
         />
-        <p>تصميم و تنفيذ مهد التقنيات، ديرعطية، ريف دمشق</p>
+        <p class="footer-credit-brand">مهد التقنيات</p>
+        <p class="footer-credit-address">
+          سورية، ريف دمشق، دير عطية، بناء الفارس
+        </p>
+        <a
+          class="footer-credit-phone"
+          href="https://wa.me/963959446212"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="تواصل مع مهد التقنيات عبر واتساب على الرقم +963 959 446 212"
+          dir="ltr"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zm-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.88 2.4 1 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.11-.25-.17-.5-.29z"/>
+          </svg>
+          (+963) 959 446 212
+        </a>
       </div>
     </footer>
   </main>
